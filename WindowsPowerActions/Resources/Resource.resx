@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="EnergySaverTitle" xml:space="preserve">
+    <value>Windows Energy saver</value>
+  </data>
+  <data name="EnergySaverDescription" xml:space="preserve">
+    <value>Turn Windows Energy saver on or off.</value>
+  </data>
+  <data name="EnergySaverUnavailable" xml:space="preserve">
+    <value>Windows Energy saver isn't available on this PC.</value>
+  </data>
+  <data name="EnergySaverRejected" xml:space="preserve">
+    <value>Windows rejected the Energy saver change (0x{0:X8}).</value>
+  </data>
+  <data name="PowerModeTitle" xml:space="preserve">
+    <value>Windows Power Mode</value>
+  </data>
+  <data name="PowerModeDescription" xml:space="preserve">
+    <value>Set the Windows power mode for the current power source.</value>
+  </data>
+  <data name="PowerModeMappingEnabled" xml:space="preserve">
+    <value>Toolkit is managing the Windows power mode. Turn off Windows power mode mapping in Toolkit Settings to use this action.</value>
+  </data>
+  <data name="SettingNotApplied" xml:space="preserve">
+    <value>Windows did not apply the selected setting.</value>
+  </data>
+</root>

@@ -19,6 +19,13 @@ Provides advanced, algorithm-driven control over the cooling system on supported
 - **Fan Speed Synchronization:** Automatically scales all fans to match the highest relative speed percentage demanded by the system, balancing airflow.
 - **Full Speed Mode:** A quick override to instantly trigger all fans to run at 100% maximum speed.
 
+### WindowsPowerActions
+Adds Windows power settings to Actions, so they can change automatically, for example when the AC power adapter is connected or disconnected.
+
+**Features:**
+- **Windows Power Mode step:** Sets Best Power Efficiency, Balanced or Best Performance for the power source in use when the step runs. It reports an error instead of running while Toolkit's own Windows power mode mapping is enabled.
+- **Windows Energy saver step:** Turns Windows Energy saver on or off. Requires Windows 11 24H2 or later. Windows has no public API for this setting, so the step uses the same internal Windows state as the Settings app and confirms the change afterwards.
+
 # Screenshots
 
 ### CustomFanCurve

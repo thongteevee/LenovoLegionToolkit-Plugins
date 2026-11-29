@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows10.0.26100</TargetFramework>
+    <OutputType>Library</OutputType>
+    <RootNamespace>LenovoLegionToolkit.Plugin.WindowsPowerActions</RootNamespace>
+    <AssemblyName>WindowsPowerActions</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <Nullable>enable</Nullable>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <LLT_SOURCE Condition="'$(LLT_SOURCE)' == ''">..\..</LLT_SOURCE>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(LLT_SOURCE)\LenovoLegionToolkit.Lib\LenovoLegionToolkit.Lib.csproj">
+      <Private>false</Private>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </ProjectReference>
+
+    <ProjectReference Include="$(LLT_SOURCE)\LenovoLegionToolkit.Lib.Automation\LenovoLegionToolkit.Lib.Automation.csproj">
+      <Private>false</Private>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </ProjectReference>
+
+    <ProjectReference Include="$(LLT_SOURCE)\LenovoLegionToolkit.WPF\LenovoLegionToolkit.WPF.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+
+    <PackageReference Include="WPF-UI" Version="2.1.0">
+      <Private>false</Private>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Resources\Resource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resource.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\Resource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <NoWarn>CA1416;CA2255</NoWarn>
+  </PropertyGroup>
+
+  <Target Name="PatchAssemblyVersion" AfterTargets="AfterBuild">
+    <Exec Command="dotnet run --project &quot;..\AssemblyVersionPatcher\AssemblyVersionPatcher.csproj&quot; -c $(Configuration) -p:UseAppHost=false -- &quot;$(TargetPath)&quot; LenovoLegionToolkit.Lib LenovoLegionToolkit.Lib.Automation &quot;Lenovo Legion Toolkit&quot;" />
+  </Target>
+
+</Project>
