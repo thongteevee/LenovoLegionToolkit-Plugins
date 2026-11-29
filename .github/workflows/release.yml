@@ -46,6 +46,10 @@ jobs:
         ref: 'dev'
         sparse-checkout: |
           LenovoLegionToolkit.Lib
+          LenovoLegionToolkit.Lib.Automation
+          LenovoLegionToolkit.Lib.Macro
+          LenovoLegionToolkit.CLI.Lib
+          LenovoLegionToolkit.WPF
 
     - name: Setup .NET
       uses: actions/setup-dotnet@v5
